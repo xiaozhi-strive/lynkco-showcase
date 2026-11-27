@@ -1,0 +1,37 @@
+# 领克车型展厅 · LYNK & CO
+
+独立、非官方、非商业的领克车型展示作品。参考 VibeFather「Used Car Dealership Website」公开 DESIGN.md，实现全新中文内容与交互；未使用其 Pro 模板源代码。
+
+## 功能
+
+- 900、08 EM-P、07 EM-P、03、10、20 六款代表车型。
+- 动力类型、车身形式和车型关键词组合筛选，零结果提示与重置。
+- 车型详情、外观/场景图库与官方车型页链接。
+- 收藏、最多三款车型对比；本地存储校验及异常恢复。
+- 响应式布局、键盘操作、减少动态效果偏好支持。
+
+## 本地运行
+
+Node.js 22 或更新版本。
+
+```sh
+npm install
+npm run dev
+```
+
+```sh
+npm run build
+npm run preview
+```
+
+技术栈：Vite 6、React 18、TypeScript、Tailwind CSS 3.4、Motion、Lucide。构建结果为 `dist/` 中的静态文件。代码文件集中在仓库根目录，`content.ts` 管理车型数据；`App.tsx` 管理页面与交互；`styles.css` 管理视觉与适配。
+
+## GitHub → Vercel
+
+在 Vercel 导入此 GitHub 仓库，生产分支使用 `main`，Root Directory 留空，Framework 使用 Vite，Build Command 为 `npm run build`，Output Directory 为 `dist`。无需环境变量。每次推送 main 自动发布生产版本。
+
+## 数据与许可
+
+资料整理日期：2026-11-27。车型名称、定位与图片参考领克中国官网，详细来源见 `ASSETS.md`。本站不提供实时报价或预约服务，购车权益、详细配置和试驾安排请以官方车型页为准。
+
+VibeFather 公开设计规范为 CC BY-NC 4.0，保留页脚署名。商业使用需取得相应许可。车型品牌及官方图片的权利归原权利人，不随项目代码授权。本站与领克不存在官方隶属或授权关系。
