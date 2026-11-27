@@ -1,0 +1,142 @@
+{
+  "source": "https://www.lynkco.com.cn/",
+  "checkedAt": "2026-11-27",
+  "scope": "官网车型导航：电混、纯电、燃油、性能；按官方车型页去重。",
+  "models": [
+    {
+      "path": "/cars/900l",
+      "name": "领克900L",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/07gt",
+      "name": "领克07GT",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/10",
+      "name": "领克10 EM-P",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/900dwz",
+      "name": "领克900 旗舰大五座",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/900",
+      "name": "领克900 旗舰大六座",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/07",
+      "name": "全新领克07 EM-P",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/08",
+      "name": "2027款领克08 EM-P",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/2509emp",
+      "name": "领克09 EM-P四驱MAX",
+      "groups": [
+        "电混"
+      ]
+    },
+    {
+      "path": "/cars/20",
+      "name": "全新领克20",
+      "groups": [
+        "纯电"
+      ]
+    },
+    {
+      "path": "/cars/10ev",
+      "name": "领克10",
+      "groups": [
+        "纯电"
+      ]
+    },
+    {
+      "path": "/cars/10jia",
+      "name": "领克10+",
+      "groups": [
+        "纯电"
+      ]
+    },
+    {
+      "path": "/cars/01",
+      "name": "领克01",
+      "groups": [
+        "燃油"
+      ]
+    },
+    {
+      "path": "/cars/02hatchback",
+      "name": "领克02 Hatchback",
+      "groups": [
+        "燃油"
+      ]
+    },
+    {
+      "path": "/cars/new03",
+      "name": "2027款全新领克03",
+      "groups": [
+        "燃油"
+      ]
+    },
+    {
+      "path": "/cars/new03jia",
+      "name": "2027款全新领克03+",
+      "groups": [
+        "燃油",
+        "性能"
+      ]
+    },
+    {
+      "path": "/cars/05jia",
+      "name": "领克05+",
+      "groups": [
+        "燃油",
+        "性能"
+      ]
+    },
+    {
+      "path": "/cars/06remix",
+      "name": "领克06 Relive",
+      "groups": [
+        "燃油"
+      ]
+    },
+    {
+      "path": "/cars/09mhevs",
+      "name": "领克09 四驱探索版",
+      "groups": [
+        "燃油"
+      ]
+    },
+    {
+      "path": "/cars/09mhev",
+      "name": "领克09 MHEV四驱全球版",
+      "groups": [
+        "燃油"
+      ]
+    }
+  ]
+}
