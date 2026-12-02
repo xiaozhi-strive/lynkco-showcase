@@ -28,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-技术栈：Vite 6、React 18、TypeScript、Tailwind CSS 3.4、Motion、Lucide。构建结果为 `dist/` 中的静态文件。代码文件集中在仓库根目录，`content.ts` 管理车型数据；`App.tsx` 管理页面与交互；`styles.css` 管理视觉与适配。
+项目使用 Vite 6、React 18、TypeScript、Tailwind CSS 3.4 和 Lucide，过渡动画使用 CSS。构建结果为 `dist/` 中的静态文件。`content.ts` 管理车型数据，`App.tsx` 管理页面与交互，`styles.css` 管理视觉与适配。
 
 ## GitHub → Vercel
 

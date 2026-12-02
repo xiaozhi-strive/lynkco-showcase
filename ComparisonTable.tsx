@@ -1,6 +1,11 @@
 import { Fragment, useState } from 'react';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
-import { checkedAt, compareLimit, hasDifference, versions, type Version } from './versions';
+import { compareLimit, hasDifference, versions, type Version } from './versions';
+import type { Groups } from './spec-summary';
+import snapshot from './specifications.json';
+import VehicleImage from './VehicleImage';
+
+const sheets: Record<string, { title: string; url: string; groups: Groups }> = snapshot.models;
 
 type Props = { columns: Version[]; toggle: (key: string) => void; replace: (oldKey: string, newKey: string) => void };
 type Field = { label: string; values: (string | null | undefined)[] };
@@ -11,7 +16,8 @@ const topics: Record<string, string> = {
   '外部配置': '外观与选装', '个性化选装': '外观与选装', '选装包': '外观与选装',
 };
 
-export default function ComparisonTable({ columns, toggle, replace }: Props) {
+export default function ComparisonTable({ columns: selected, toggle, replace }: Props) {
+  const columns = selected.map(version => ({ ...version, sheet: sheets[version.slug] }));
   const [onlyDifferent, setOnlyDifferent] = useState(false);
   const [topic, setTopic] = useState('');
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
@@ -51,16 +57,17 @@ export default function ComparisonTable({ columns, toggle, replace }: Props) {
       </select></label>
       <span role="status">{count} 项{filtering ? '差异' : '参数'}</span>
     </div>
-    <p className="compare-note spec-note">参数核对于 {checkedAt}。淡黄色标出已知配置差异。“资料未列”表示来源未提供对应值。</p>
+    <p className="compare-note spec-note">参数核对于 {snapshot.checkedAt}。淡黄色标出已知配置差异。“资料未列”表示来源未提供对应值。</p>
+    {columns.length > 1 && <p className="swipe-note">左右滑动表格可查看各版本</p>}
     <div className="comparison-scroll" tabIndex={0} role="region" aria-label="车型版本参数对比，可横向滚动">
-      <table className="comparison">
+      <table className="comparison" data-columns={columns.length}>
         <caption className="sr-only">所选车型及版本的参数配置</caption>
         <thead><tr><th scope="col">车型与版本</th>
           {columns.map(({ key, model, sheet, trim }, index) => {
             const choices = versions.get(model.id)!;
             const available = choices.filter(v => !keys.has(v.key));
             return <th scope="col" key={key}>
-              <div className="compare-photo"><img src={model.image} alt={model.name} />
+              <div className="compare-photo"><VehicleImage model={model} alt={model.name} />
                 <button className="save-button" aria-label={'移除 ' + model.name + ' ' + trim.name} onClick={() => toggle(key)}><X size={16} /></button>
               </div>
               <a className="compare-name" href={'#/model/' + model.id}>{model.number} <small>{model.suffix}</small></a>

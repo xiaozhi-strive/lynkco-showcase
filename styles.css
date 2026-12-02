@@ -45,6 +45,17 @@
 .tray-item > span { overflow: hidden; }
 .tray-item small { display: block; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d6dade; font-size: 10px; }
 .add-version { border-style: dashed; }
+.mobile-filter-toggle, .swipe-note { display: none; }
+.card-photo picture, .compare-photo picture, .explore-image picture { display: block; width: 100%; height: 100%; }
+.compare-photo picture img { width: 100%; height: 100%; object-fit: cover; }
+.tray-item picture { flex: none; }
+@media (max-width: 1100px) {
+  .tray-item picture { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .compare-tray { animation: tray-arrive .18s ease-out; }
+  @keyframes tray-arrive { from { transform: translateY(14px); opacity: .4; } }
+}
 @media(max-width:640px) {
   .trim-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .trim-filters label:last-child { grid-column: 1 / -1; }
@@ -52,4 +63,51 @@
   .tray-item { flex: 1; }
   .tray-item .icon-btn { flex: none; }
   .compare-filters { gap: 10px; }
+}
+@media (max-width: 800px) {
+  .header { padding-top: env(safe-area-inset-top); }
+  .mobile-nav { top: 100%; max-height: calc(100dvh - 75px); overflow-y: auto; }
+  .saved-link, .menu-toggle, .save-button, .compare-photo > .save-button, .gallery-controls .icon-btn { min-width: 44px; min-height: 44px; }
+  .compare-tray { bottom: max(10px, env(safe-area-inset-bottom)); }
+  .trim-filters input, .trim-filters select, .trim-select, .search-field input, .body-select select, .compare-filters select { font-size: 16px; min-height: 44px; }
+  .header-inner, .wrap { max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: #182028; }
+  .hero > picture { order: 2; position: relative; display: block; width: 100%; aspect-ratio: 16 / 8; }
+  .hero-photo { z-index: 0; object-position: center 60%; }
+  .hero-scrim, .hero-topline { display: none; }
+  .hero-content { order: 1; padding: clamp(24px, 5vh, 40px) 0 24px; }
+  .hero-content > .eyebrow { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(32px, 8.8vw, 48px); line-height: 1.22; }
+  .hero-intro { margin: 12px 0 16px; font-size: 13px; line-height: 1.6; }
+  .hero-bottom { order: 3; position: static; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 12px 0; }
+  .hero-caption { flex: 1 1 auto; }
+  .hero-number { font-size: 42px; }
+  .hero-caption a { min-height: 36px; margin: 0; font-size: 12px; }
+  .hero-switch { gap: 5px; margin: 0; }
+  .hero-switch button { min-width: 40px; min-height: 44px; justify-content: center; }
+  .filter-tabs { display: grid; grid-template-columns: 1.25fr repeat(3, 1fr); }
+  .filter-tabs button { min-height: 44px; justify-content: center; padding: 0 5px; }
+  .filter-tools > * { min-width: 0; }
+  .mobile-filter-toggle { display: flex; align-items: center; width: 100%; min-height: 46px; gap: 8px; font-size: 13px; border-bottom: 1px solid var(--line); }
+  .mobile-filter-toggle span { margin-left: auto; color: var(--steel); }
+  .trim-filters[data-expanded="false"] { display: none; }
+  .filter-bar { gap: 8px; padding-bottom: 4px; }
+  .result-line { font-size: 12px; }
+  .detail-version, .detail-story > div { min-width: 0; }
+  .comparison-scroll { max-width: 100%; overscroll-behavior-x: contain; }
+  .comparison { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+  .comparison[data-columns="2"] { min-width: 435px; }
+  .comparison[data-columns="3"] { min-width: 610px; }
+  .comparison th:first-child { width: 84px; }
+  .comparison th[scope="row"], .comparison thead th:first-child { position: sticky; left: 0; background: #f5f6f7; z-index: 1; }
+  .comparison th, .comparison td { padding: 10px 8px; font-size: 12px; }
+  .comparison .spec-group { padding: 0; }
+  .comparison .trim-select { min-width: 0; }
+  .swipe-note { display: block; color: var(--steel); font-size: 12px; margin-bottom: 8px; }
+  .tray-items { overflow-x: auto; }
+  .tray-item .icon-btn { width: 36px; height: 44px; }
+  .footer.with-tray { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 }

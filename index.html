@@ -2,9 +2,18 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#16181d" />
     <link rel="icon" href="./favicon.svg" />
+    <template id="home-images">
+      <link rel="preload" as="image" href="./responsive/07gt-800.webp" media="(max-width: 800px)" fetchpriority="high" />
+      <link rel="preload" as="image" href="./responsive/07gt-1440.webp" media="(min-width: 801px)" fetchpriority="high" />
+    </template>
+    <script>
+      if (!location.hash || location.hash === '#/' || location.hash === '#') {
+        document.head.append(document.getElementById('home-images').content);
+      }
+    </script>
     <title>领克车型展厅 · LYNK & CO</title>
   </head>
   <body>

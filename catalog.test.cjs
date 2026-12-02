@@ -15,12 +15,17 @@ vm.runInNewContext(compiled, {
 });
 const { models, heroIds } = data.exports;
 const specifications = require('./specifications.json').models;
+const summaryModule = { exports: {} };
+const summaryCode = ts.transpileModule(fs.readFileSync(path.join(__dirname, 'spec-summary.ts'), 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
+}).outputText;
+vm.runInNewContext(summaryCode, { exports: summaryModule.exports, require });
 const versionModule = { exports: {} };
 const versionCode = ts.transpileModule(fs.readFileSync(path.join(__dirname, 'versions.ts'), 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
 }).outputText;
 vm.runInNewContext(versionCode, {
-  exports: versionModule.exports, URL,
+  exports: versionModule.exports, URL, __TRIM_SUMMARY__: summaryModule.exports.trimSummary,
   require: name => name === './content' ? data.exports : require(name),
 });
 const { versions, byKey, matchesTrim, readComparison, hasDifference } = versionModule.exports;

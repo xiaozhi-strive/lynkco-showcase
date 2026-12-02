@@ -1,15 +1,7 @@
 import { models, type Model } from './content';
-import snapshot from './specifications.json';
+import type { Summary } from './spec-summary';
 
-type Trim = { name: string; description: string; price: string; url?: string };
-type Sheet = {
-  title: string;
-  url: string;
-  trims: Trim[];
-  groups: Record<string, Record<string, (string | null)[]>>;
-};
-const sheets: Record<string, Sheet> = snapshot.models;
-export const checkedAt = snapshot.checkedAt;
+declare const __TRIM_SUMMARY__: Record<string, Summary>;
 export const compareLimit = 3;
 export const compareStorage = 'lynkco-showcase-compare-v2';
 
@@ -21,15 +13,14 @@ function numeric(value: string | null | undefined) {
 
 function versionsOf(model: Model) {
   const slug = new URL(model.official).pathname.split('/').pop()!;
-  const sheet = sheets[slug];
-  const electric = sheet.groups['电池、电机与充电'];
-  const ranges = model.power === '纯电' ? electric?.['CLTC综合工况续航里程 (km)'] : electric?.['CLTC工况纯电续航里程 (km)'];
+  const sheet = __TRIM_SUMMARY__[slug];
+  const ranges = model.power === '纯电' ? sheet.bevRange : sheet.electricRange;
   return sheet.trims.map((trim, index) => ({
     key: model.id + ':' + trim.name,
-    model, sheet, trim, index,
-    seats: numeric(sheet.groups['基本参数']['承载人数'][index]),
+    model, slug, trim, index,
+    seats: numeric(sheet.seats[index]),
     price: numeric(trim.price.replace(/万元$/, '').trim()),
-    priceType: sheet.title.includes('预售') ? '预售价' : trim.url ? '历史指导价' : '指导价',
+    priceType: sheet.presale ? '预售价' : trim.url ? '历史指导价' : '指导价',
     range: numeric(ranges?.[index]),
   }));
 }
