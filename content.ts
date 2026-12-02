@@ -40,7 +40,7 @@ import scene18 from './09mhev-hero.webp';
 export type Power = '电混' | '纯电' | '燃油';
 export type Model = {
   id: string; number: string; suffix: string; name: string; category: 'SUV' | '轿车' | '旅行车' | '两厢车';
-  power: Power; seats: number; headline: string; tagline: string; description: string;
+  power: Power; seats: number | number[]; headline: string; tagline: string; description: string;
   image: string; scene: string; official: string; features: string[]; sceneLabel: string;
 };
 export const site = {
@@ -354,7 +354,7 @@ export const models: Model[] = [
   "name": "领克 03+",
   "category": "轿车",
   "power": "燃油",
-  "seats": 5,
+  "seats": [2, 5],
   "headline": "以性能，为热爱加冕。",
   "tagline": "以性能，为热爱 + 冕",
   "description": "让热爱有更鲜明的表达。03+ 将性能个性融进运动轿车的姿态，把对驾控的专注，延续到每一次出发。",
